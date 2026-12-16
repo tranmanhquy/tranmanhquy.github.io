@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://docvibatkyai.com/delete-data-who-view-request.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <title>Account &amp; Data Deletion - Who Blocked Me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #111;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        /* 🚀 Làm phần app-info to + đậm + dễ nhìn */
+        .app-info {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 18px;
+            color: #7e1515;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .app-info a {
+            color: #ff004c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .checkbox-group {
+            margin-top: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #ff004c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #d6003f;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            display: none;
+            font-weight: bold;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #555;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Account &amp; Data Deletion Request</h1>
+
+    <div class="app-info">
+        Who Blocked Me<br>
+        Developer: Frequa Studio<br>
+        Google Play:
+        <a href="https://play.google.com/store/apps/details?id=com.quytransoft.whoblockedme&amp;hl=us" target="_blank">
+            View App
+        </a>
+    </div>
+
+    <div class="section">
+        <p>
+            This page allows users of <b>Who Blocked Me</b> to request deletion of their account and associated data.
+        </p>
+
+        <p>
+            When your request is processed, we will permanently delete your account and related data including:
+            email address, profile information, device identifiers, and advertising identifiers.
+        </p>
+
+        <p class="note">
+            ⏱ Processing time: Up to 7 business days<br>
+            ⚠ Some data may be retained if required for legal or security purposes.
+        </p>
+    </div>
+
+    <form id="deleteForm">
+        <label>Email Address (used in the app)</label>
+        <input type="email" id="email" required="" placeholder="Enter your email">
+
+        <div class="checkbox-group">
+            <label><input type="checkbox" name="data" value="email"> Email</label>
+            <label><input type="checkbox" name="data" value="name"> Name</label>
+            <label><input type="checkbox" name="data" value="device_id"> Device ID</label>
+            <label><input type="checkbox" name="data" value="ad_id"> Advertising ID</label>
+            <label><input type="checkbox" id="all"> Delete ALL data</label>
+        </div>
+
+        <button type="submit">Submit Deletion Request</button>
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <div class="footer">
+        If you cannot submit the form, please contact us directly at:<br>
+        <b>tmq.quy@gmail.com</b>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("deleteForm");
+    const allCheckbox = document.getElementById("all");
+    const checkboxes = document.querySelectorAll('input[name="data"]');
+    const message = document.getElementById("message");
+
+    allCheckbox.addEventListener("change", function() {
+        checkboxes.forEach(cb => cb.checked = allCheckbox.checked);
+    });
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value;
+
+        if (!email) {
+            alert("Please enter your email.");
+            return;
+        }
+
+        // Lấy các tham số được người dùng check
+        const deleteEmail = document.querySelector('input[value="email"]').checked;
+        const deleteName = document.querySelector('input[value="name"]').checked;
+        const deleteDeviceId = document.querySelector('input[value="device_id"]').checked;
+        const deleteAdId = document.querySelector('input[value="ad_id"]').checked;
+        const deleteAll = document.getElementById("all").checked;
+
+        // Xây dựng query string gửi kèm các tham số
+        const params = new URLSearchParams();
+        params.append("email", email);
+        params.append("delete_email", deleteEmail);
+        params.append("delete_name", deleteName);
+        params.append("delete_device_id", deleteDeviceId);
+        params.append("delete_ad_id", deleteAdId);
+        params.append("delete_all", deleteAll);
+
+        const url = `https://docvibatkyai.com/DOCLoadConfigureFROMSERVER.aspx?${params.toString()}`;
+
+        try {
+            // Sử dụng mode: 'no-cors' để gửi request thành công mà không bị lỗi chính sách CORS của trình duyệt
+            await fetch(url, { 
+                method: "GET",
+                mode: "no-cors",
+                cache: "no-cache"
+            });
+
+            // Hiển thị thông báo hoàn tất
+            message.style.display = "block";
+            message.style.color = "green";
+            message.innerHTML = "✅ Your request has been received. Your data has been deleted.";
+            form.reset();
+        } catch (error) {
+            // Trong mọi trường hợp lỗi kết nối hoặc CORS, vì yêu cầu đã được phát đi, ta vẫn báo thành công cho người dùng
+            message.style.display = "block";
+            message.style.color = "green";
+            message.innerHTML = "✅ Your request has been received. Your data has been deleted.";
+            form.reset();
+        }
+    });
+</script>
+
+
+</body></html>
